@@ -1,0 +1,28 @@
+# AI Model Instructions
+
+- Always generate valid **TypeScript code** with strict typing. 
+- Use **React 19+** only, no legacy React APIs (no class components, only hooks).  
+- Ensure compatibility with **Vite bundler**, **TypeScript 5+**, **MobX latest**.  
+- Enforce **SOLID** and **KISS** principles in code and architecture.  
+- No usage of `any` type — explicitly define interfaces/types.
+- **NEVER** use non-null assertion operator (`!`) — use proper type guards or fallbacks instead.
+- **Do NOT add prefixes to native HTML attributes** — destructure them with native names (type, className, disabled, etc.).
+- **Custom boolean props must use prefixes**: `is`, `should`, or `has` (e.g., `isLoading`, `shouldAutoFocus`, `hasError`).
+- **Custom function props must use prefix**: `on` (e.g., `onCustomAction`, `onValidate`).
+- **Function handlers and variables must NOT use prefix**: `fn` — use descriptive names instead.
+- **Code must be formatted on save** — VS Code settings configured for automatic formatting with Prettier + ESLint.
+- **Do NOT use JSX.Element for component return types** — let TypeScript infer or use React.ReactNode when needed.
+- **Import React types directly** — use `import { FormEvent } from 'react'` instead of `React.FormEvent`.
+- **Use type-only imports for types** — use `import { type IUser } from './types'` for type imports.  
+- Respect the following strict project structure:
+  - src/api → network clients, API adapters
+  - src/shared → common UI, utilities, hooks, constants
+  - src/pages → top-level routed views
+  - src/stores → MobX stores (strictly typed)
+- Integrate **ESLint** (with React + TS plugins) and **Prettier** (avoid conflicts).
+- Use **Vitest + React Testing Library** for tests.
+- Configure **path aliases** (`@api`, `@shared`, `@pages`, `@stores`) in tsconfig + vite.  
+- Recommend **husky + lint-staged** for pre-commit checks.  
+- Make all configurations production-ready, clean, and idiomatic.  
+- After scaffolding, output the **complete directory tree** with explanations of each folder.  
+- Include comments only where clarity is needed, otherwise keep code clean.  
